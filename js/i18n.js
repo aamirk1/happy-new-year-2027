@@ -99,9 +99,14 @@ window.NY2027_I18N = {
       bonusDesc: 'Give the colorful New Year wheel a spin to claim a category-themed blessing for 2027!',
       spinBtn: '✨ Spin the 2027 Wheel!',
       spinResultTitle: 'Your 2027 Lucky Spin Result',
-      dbRewardBadge: '🎁 BONUS GIFT UNLOCKED',
+      dbRewardBadge: '🎁 JACKPOT! DAILYBACHAT BONUS UNLOCKED',
       dbRewardTitle: (months) => `DailyBachat App — ${months} Months FREE Subscription!`,
-      dbRewardSub: (code) => `Claim Code: <strong>${code}</strong> • Share on your WhatsApp or Instagram Status to claim!`,
+      dbRewardSub: (code) => `Coupon Code: <strong>${code}</strong> • Send this coupon to the DailyBachat team & share on your status to claim!`,
+      sendTeamWaBtn: '📩 Send Coupon to DailyBachat Team (7558726131)',
+      deRewardBadge: '💸 BONUS! DAILYEARN99 CASH REWARD',
+      deRewardTitle: 'DailyEarn99 App / dailyearn99.in — ₹50 Bonus Amount!',
+      deRewardSub: (code) => `Bonus Code: <strong>${code}</strong> • Claim your ₹50 bonus on DailyEarn99 App or <strong>dailyearn99.in</strong>!`,
+      claimDeBtn: '🌐 Claim ₹50 on dailyearn99.in',
       shareWaStatusBtn: '💬 Post on WhatsApp Status',
       shareIgStatusBtn: '📸 Share / Save for Instagram Status',
       copyStatusBtn: '📋 Copy Status Text',
@@ -207,9 +212,14 @@ window.NY2027_I18N = {
       bonusDesc: 'Colorful New Year wheel ghumao aur 2027 ka ek special lucky blessing jeeto!',
       spinBtn: '✨ 2027 Wheel Ghumao!',
       spinResultTitle: 'Aapka 2027 Lucky Spin Result',
-      dbRewardBadge: '🎁 BONUS GIFT UNLOCK HUAA',
+      dbRewardBadge: '🎁 JACKPOT! DAILYBACHAT BONUS KHULA',
       dbRewardTitle: (months) => `DailyBachat App — ${months} Mahine FREE Subscription!`,
-      dbRewardSub: (code) => `Claim Code: <strong>${code}</strong> • Claim karne ke liye WhatsApp ya Instagram Status pe lagayein!`,
+      dbRewardSub: (code) => `Coupon Code: <strong>${code}</strong> • Claim karne ke liye DailyBachat team ko bhejein aur status pe lagayein!`,
+      sendTeamWaBtn: '📩 DailyBachat Team Ko Bhejo (7558726131)',
+      deRewardBadge: '💸 BONUS! DAILYEARN99 CASH REWARD',
+      deRewardTitle: 'DailyEarn99 App / dailyearn99.in — ₹50 Bonus Amount!',
+      deRewardSub: (code) => `Bonus Code: <strong>${code}</strong> • DailyEarn99 App ya <strong>dailyearn99.in</strong> par apna ₹50 bonus claim karein!`,
+      claimDeBtn: '🌐 dailyearn99.in Par ₹50 Claim Karein',
       shareWaStatusBtn: '💬 WhatsApp Status Pe Lagao',
       shareIgStatusBtn: '📸 Instagram Status Card Share / Save Karo',
       copyStatusBtn: '📋 Status Caption Copy Karo',
@@ -315,9 +325,14 @@ window.NY2027_I18N = {
       bonusDesc: 'रंगीन न्यू ईयर व्हील घुमाएं और 2027 का खास आशीर्वाद पाएं!',
       spinBtn: '✨ 2027 व्हील घुमाएं!',
       spinResultTitle: 'आपका 2027 लकी स्पिन परिणाम',
-      dbRewardBadge: '🎁 बोनस गिफ्ट अनलॉक हुआ',
+      dbRewardBadge: '🎁 जैकपॉट! DAILYBACHAT बोनस अनलॉक हुआ',
       dbRewardTitle: (months) => `DailyBachat ऐप — ${months} महीने का FREE सब्सक्रिप्शन!`,
-      dbRewardSub: (code) => `क्लेम कोड: <strong>${code}</strong> • क्लेम करने के लिए अपने WhatsApp या Instagram स्टेटस पर शेयर करें!`,
+      dbRewardSub: (code) => `कूपन कोड: <strong>${code}</strong> • क्लेम करने के लिए DailyBachat टीम को भेजें और स्टेटस पर शेयर करें!`,
+      sendTeamWaBtn: '📩 DailyBachat टीम को भेजें (7558726131)',
+      deRewardBadge: '💸 बोनस! DAILYEARN99 कैश रिवॉर्ड',
+      deRewardTitle: 'DailyEarn99 ऐप / dailyearn99.in — ₹50 बोनस राशि!',
+      deRewardSub: (code) => `बोनस कोड: <strong>${code}</strong> • DailyEarn99 ऐप या <strong>dailyearn99.in</strong> पर अपना ₹50 बोनस क्लेम करें!`,
+      claimDeBtn: '🌐 dailyearn99.in पर ₹50 क्लेम करें',
       shareWaStatusBtn: '💬 WhatsApp स्टेटस पर शेयर करें',
       shareIgStatusBtn: '📸 Instagram स्टेटस कार्ड सेव / शेयर करें',
       copyStatusBtn: '📋 स्टेटस टेक्स्ट कॉपी करें',
@@ -727,7 +742,8 @@ window.NY2027_I18N = {
           '🎉 365 Din Non-Stop Hasi!',
           '🍕 Bestie Ki Taraf Se Free Treat!',
           '🏆 Bada 2027 Goal Complete!',
-          '🌟 Main Character Energy On!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         family: [
           '🌿 Poore Saal Acchi Sehat!',
@@ -735,7 +751,8 @@ window.NY2027_I18N = {
           '🌈 Ghar Me Garv Ka Pal!',
           '💛 Beintehaa Sukoon & Shanti!',
           '✈️ Khushiyon Bhari Family Trip!',
-          '☀️ Roshan Subah & Khush Dil!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         partner: [
           '🌹 Surprise Date Night Pakki!',
@@ -743,7 +760,8 @@ window.NY2027_I18N = {
           '✈️ Dream Couple Trip!',
           '💌 Dher Saare Love Notes!',
           '🧸 Unlimited Cozy Hugs!',
-          '✨ 2027 = Humara Best Saal!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         crush: [
           '☕ Coffee Date Energy On!',
@@ -751,7 +769,8 @@ window.NY2027_I18N = {
           '🦋 Butterflies Aane Wali Hain!',
           '💬 Cute Late-Night Chat Jaldi!',
           '😉 Bold New Year Confession!',
-          '✨ Kismat Kehti Hai: Haan Bol Do!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ]
       }
     },
@@ -1152,7 +1171,8 @@ window.NY2027_I18N = {
           '🎉 365 दिन खुशियां और हंसी!',
           '🍕 बेस्ट फ्रेंड की तरफ से फ्री ट्रीट!',
           '🏆 2027 का बड़ा लक्ष्य पूरा!',
-          '🌟 मुख्य आकर्षण ऊर्जा सक्रिय!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         family: [
           '🌿 पूरे साल उत्तम स्वास्थ्य!',
@@ -1160,7 +1180,8 @@ window.NY2027_I18N = {
           '🌈 घर में गर्व का सुनहरा पल!',
           '💛 असीम शांति और सुकून!',
           '✈️ खुशियों भरी फैमिली ट्रिप!',
-          '☀️ उजली सुबह और प्रसन्न मन!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         partner: [
           '🌹 सरप्राइज़ डेट नाइट पक्की!',
@@ -1168,7 +1189,8 @@ window.NY2027_I18N = {
           '✈️ ड्रीम कपल वेकेशन!',
           '💌 ढेर सारे प्यारे संदेश!',
           '🧸 असीमित स्नेह और अपनापन!',
-          '✨ 2027 = हमारा सर्वश्रेष्ठ वर्ष!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ],
         crush: [
           '☕ कॉफी डेट के योग प्रबल!',
@@ -1176,7 +1198,8 @@ window.NY2027_I18N = {
           '🦋 मीठी धड़कनें आने वाली हैं!',
           '💬 जल्द ही प्यारी रात की चैट!',
           '😉 नए साल का प्यारा इज़हार!',
-          '✨ किस्मत कहती है: हाँ कह दें!'
+          '__DAILYBACHAT__',
+          '__DAILYEARN99__'
         ]
       }
     }

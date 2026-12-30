@@ -864,12 +864,13 @@ body {
   border: 8px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 34px rgba(255, 190, 11, 0.4);
   background: conic-gradient(
-    #ff4d8d 0deg 60deg,
-    #ffbe0b 60deg 120deg,
-    #00f5d4 120deg 180deg,
-    #80ed99 180deg 240deg,
-    #9d4edd 240deg 300deg,
-    #fb5607 300deg 360deg
+    #ff4d8d 0deg 51.43deg,
+    #ffbe0b 51.43deg 102.86deg,
+    #00f5d4 102.86deg 154.29deg,
+    #80ed99 154.29deg 205.71deg,
+    #9d4edd 205.71deg 257.14deg,
+    #fb5607 257.14deg 308.57deg,
+    #3a86ff 308.57deg 360deg
   );
   position: relative;
   transition: transform 3.2s cubic-bezier(0.12, 0.85, 0.18, 1);

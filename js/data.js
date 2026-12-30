@@ -423,7 +423,7 @@ window.NY2027_DATA = {
     crush: 'Ready to unlock your 2027 Secret Spark?'
   },
 
-  /* Bonus Fortune Wheel items per category */
+  /* Bonus Fortune Wheel items per category (5 classic + DailyBachat + DailyEarn99) */
   wheelPrizes: {
     friend: [
       '✈️ Spontaneous Trip Approved!',
@@ -431,7 +431,8 @@ window.NY2027_DATA = {
       '🎉 365 Days of Belly Laughs!',
       '🍕 Free Treat From Your Bestie!',
       '🏆 Big 2027 Goal Crushed!',
-      '🌟 Main Character Energy Unlocked!'
+      '__DAILYBACHAT__',
+      '__DAILYEARN99__'
     ],
     family: [
       '🌿 Glowing Health All Year!',
@@ -439,7 +440,8 @@ window.NY2027_DATA = {
       '🌈 Proud Milestone Ahead!',
       '💛 Endless Peace & Comfort!',
       '✈️ Joyful Family Getaway!',
-      '☀️ Bright Mornings & Happy Hearts!'
+      '__DAILYBACHAT__',
+      '__DAILYEARN99__'
     ],
     partner: [
       '🌹 Surprise Date Night Coming!',
@@ -447,7 +449,8 @@ window.NY2027_DATA = {
       '✈️ Dream Couple Getaway!',
       '💌 Extra Sweet Love Letters!',
       '🧸 Unlimited Cozy Hugs!',
-      '✨ 2027 = Best Year of Us!'
+      '__DAILYBACHAT__',
+      '__DAILYEARN99__'
     ],
     crush: [
       '☕ Coffee Date Energy Activated!',
@@ -455,7 +458,8 @@ window.NY2027_DATA = {
       '🦋 Butterflies Incoming!',
       '💬 Cute Late-Night Chat Soon!',
       '😉 Bold New Year Confession!',
-      '✨ Fate Says: Say Yes!'
+      '__DAILYBACHAT__',
+      '__DAILYEARN99__'
     ]
   }
 };

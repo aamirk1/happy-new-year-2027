@@ -948,19 +948,19 @@
         ctx.fillText(`✨ ${toName} ✨`, 540, 610);
       }
 
-      // Fortune Box
+      // Highlight Sub-heading
       ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
       ctx.beginPath();
-      ctx.roundRect(140, 680, 800, 250, 32);
+      ctx.roundRect(140, 680, 800, 220, 32);
       ctx.fill();
 
       ctx.fillStyle = '#ffbe0b';
       ctx.font = 'bold 30px sans-serif';
-      ctx.fillText(lang === 'hi' ? '2027 लकी फॉर्च्यून' : '2027 LUCKY FORTUNE', 540, 745);
+      ctx.fillText(lang === 'hi' ? '2027 लकी स्पिन जैकपॉट' : '2027 LUCKY SPIN JACKPOT', 540, 750);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 42px sans-serif';
-      ctx.fillText(fortune.slice(0, 38), 540, 835);
+      ctx.fillText(fortune, 540, 835);
 
       // DailyBachat Reward Box
       ctx.fillStyle = 'rgba(255, 190, 11, 0.2)';
@@ -1031,32 +1031,52 @@
       const curUi = t(curState.lang);
       const curPrizes = getLocalizedWheelPrizes(cat, curState.lang);
       const picked = curPrizes[win.slice % curPrizes.length];
+
+      // Classic 5 slices: keep exact original result view
+      if (picked !== '__DAILYBACHAT__') {
+        resultBox.innerHTML = `
+          <div style="font-size:0.88rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-1);font-weight:700;">
+            ${curUi.spinResultTitle}
+          </div>
+          <div style="font-family:'Fredoka','Noto Sans Devanagari',sans-serif;font-size:1.5rem;margin-top:6px;">
+            ${picked}
+          </div>
+        `;
+        resultBox.classList.add('visible');
+        return;
+      }
+
+      // Bonus DailyBachat slice: random 2-6 months subscription + DailyBachat team WhatsApp + Status share
       const baseUrl = window.location.href.split('?')[0].replace(/bonus\.html$/i, 'index.html');
+      const userLabel = curState.to ? `${curState.to}` : 'New Year 2027 Winner';
+
+      const teamClaimMsg =
+        curState.lang === 'hi'
+          ? `नमस्ते DailyBachat टीम! मैंने Happy New Year 2027 लकी व्हील से ${win.months} महीने का FREE DailyBachat सब्सक्रिप्शन जीता है!\nनाम: ${userLabel}\nकूपन कोड: ${win.code}\nकृपया मेरा सब्सक्रिप्शन एक्टिवेट करें।`
+          : curState.lang === 'hinglish'
+            ? `Hello DailyBachat Team! Maine Happy New Year 2027 Lucky Wheel se ${win.months} Mahine ka FREE DailyBachat Subscription jeeta hai!\nName: ${userLabel}\nCoupon Code: ${win.code}\nPlease mera subscription activate kar dijiye.`
+            : `Hello DailyBachat Team! I won a ${win.months}-Month FREE DailyBachat App Subscription on the Happy New Year 2027 Lucky Wheel!\nName: ${userLabel}\nCoupon Code: ${win.code}\nPlease activate my subscription.`;
+
+      const teamWaUrl = `https://wa.me/917558726131?text=${encodeURIComponent(teamClaimMsg)}`;
 
       const statusCaption =
         curState.lang === 'hi'
-          ? `🎆 नया साल 2027 मुबारक हो! मुझे मिला ${picked} और DailyBachat ऐप का ${win.months} महीने का FREE सब्सक्रिप्शन (Code: ${win.code})! आप भी अपना न्यू ईयर सरप्राइज़ खोलें: ${baseUrl}`
+          ? `🎆 नया साल 2027 मुबारक हो! मुझे मिला DailyBachat ऐप का ${win.months} महीने का FREE सब्सक्रिप्शन (Code: ${win.code})! आप भी स्पिन करें और जीतें: ${baseUrl}`
           : curState.lang === 'hinglish'
-            ? `🎆 Happy New Year 2027! Mujhe mila ${picked} aur DailyBachat App ka ${win.months} Mahine ka FREE Subscription (Code: ${win.code})! Tum bhi apna 2027 surprise kholo: ${baseUrl}`
-            : `🎆 Happy New Year 2027! I just won ${picked} + a ${win.months}-Month FREE DailyBachat App Subscription (Code: ${win.code})! Spin & unlock your 2027 wish here: ${baseUrl}`;
+            ? `🎆 Happy New Year 2027! Mujhe mila DailyBachat App ka ${win.months} Mahine ka FREE Subscription (Code: ${win.code})! Tum bhi spin karo aur jeeto: ${baseUrl}`
+            : `🎆 Happy New Year 2027! I just won a ${win.months}-Month FREE DailyBachat App Subscription (Code: ${win.code})! Spin & try your luck here: ${baseUrl}`;
 
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(statusCaption)}`;
+      const waStatusUrl = `https://wa.me/?text=${encodeURIComponent(statusCaption)}`;
 
       resultBox.innerHTML = `
-        <div style="font-size:0.88rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-1);font-weight:700;">
-          ${curUi.spinResultTitle}
-        </div>
-        <div style="font-family:'Fredoka','Noto Sans Devanagari',sans-serif;font-size:1.45rem;margin-top:6px;">
-          ${picked}
-        </div>
-
-        <div class="db-reward-box">
+        <div class="db-reward-box" style="margin-top:0;">
           <div class="db-reward-badge">${curUi.dbRewardBadge}</div>
           <div class="db-reward-title">${curUi.dbRewardTitle(win.months)}</div>
           <div class="db-reward-sub">${curUi.dbRewardSub(win.code)}</div>
 
           <div class="status-share-actions">
-            <a class="btn-primary" href="${waUrl}" target="_blank" rel="noopener">${curUi.shareWaStatusBtn}</a>
+            <a class="btn-primary" href="${teamWaUrl}" target="_blank" rel="noopener">${curUi.sendTeamWaBtn}</a>
+            <a class="btn-secondary" href="${waStatusUrl}" target="_blank" rel="noopener">${curUi.shareWaStatusBtn}</a>
             <button id="ig-status-share-btn" class="btn-secondary" type="button">${curUi.shareIgStatusBtn}</button>
             <button id="copy-status-btn" class="btn-secondary" type="button">${curUi.copyStatusBtn}</button>
           </div>
@@ -1085,7 +1105,7 @@
         igBtn.onclick = async () => {
           const blob = await generateStatusCardBlob({
             toName: curState.to || '',
-            fortune: picked,
+            fortune: '🎁 DailyBachat Free Subscription!',
             months: win.months,
             code: win.code,
             lang: curState.lang
@@ -1104,7 +1124,6 @@
             } catch (_) {}
           }
 
-          // Desktop / fallback: download PNG story card + copy caption
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
