@@ -18,7 +18,7 @@
     <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
     <div class="top-actions">
       <a id="restart-btn" class="pill-btn" href="category.html">🔄 Try Another Category</a>
-      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
     </div>
   </header>
 
@@ -26,13 +26,13 @@
     <section class="glass-card wish-hero">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Step 10 of 10 • Grand Finale Unlocked!</span>
+          <span id="step-meta">Step 10 of 10 • Grand Finale Unlocked!</span>
           <span id="category-badge" class="category-badge"></span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
       </div>
 
-      <div class="script-badge">Happy New Year</div>
+      <div id="wish-script" class="script-badge">Happy New Year</div>
       <div class="year-mega">2027</div>
       <p id="wish-subtitle" class="lead-text" style="margin-bottom:14px;"></p>
 
@@ -51,12 +51,13 @@
     </section>
   </main>
 
-  <footer class="page-footer">
+  <footer id="page-footer" class="page-footer">
     Wishing you 365 days of color, courage, and unforgettable joy in 2027! 🥂✨
   </footer>
 
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

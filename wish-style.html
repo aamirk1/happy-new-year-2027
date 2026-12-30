@@ -18,7 +18,7 @@
     <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
     <div class="top-actions">
       <a id="restart-btn" class="pill-btn" href="category.html">🔄 Switch Category</a>
-      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
     </div>
   </header>
 
@@ -26,13 +26,13 @@
     <section class="glass-card">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Step 7 of 10 • Blessing Style</span>
+          <span id="step-meta">Step 7 of 10 • Blessing Style</span>
           <span id="category-badge" class="category-badge"></span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:76%;"></div></div>
       </div>
 
-      <h1 id="q-title" class="question-title">Loading question…</h1>
+      <h1 id="q-title" class="question-title">Loading…</h1>
       <p id="q-subtitle" class="lead-text"></p>
 
       <div id="options-grid" class="options-grid"></div>
@@ -43,12 +43,13 @@
     </section>
   </main>
 
-  <footer class="page-footer">
+  <footer id="page-footer" class="page-footer">
     Your tone choice shapes the final Happy New Year 2027 card 🎨
   </footer>
 
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

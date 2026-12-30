@@ -18,7 +18,7 @@
     <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
     <div class="top-actions">
       <a id="create-nav-btn" class="pill-btn" href="create.html">💌 Send Link</a>
-      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
     </div>
   </header>
 
@@ -26,15 +26,15 @@
     <section class="glass-card">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Step 1 of 10 • Choose Category</span>
+          <span id="step-meta">Step 1 of 10 • Choose Category</span>
           <span id="category-badge" class="category-badge" style="display:none;"></span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:10%;"></div></div>
       </div>
 
-      <div class="script-badge">First Things First</div>
-      <h1 class="question-title">Who is this Happy New Year 2027 wish for?</h1>
-      <p class="lead-text">
+      <div id="cat-badge-title" class="script-badge">First Things First</div>
+      <h1 id="cat-title" class="question-title">Who is this Happy New Year 2027 wish for?</h1>
+      <p id="cat-desc" class="lead-text">
         Pick a category below—every single page, color theme, question, and final New Year blessing will transform to match your choice!
       </p>
 
@@ -46,12 +46,13 @@
     </section>
   </main>
 
-  <footer class="page-footer">
+  <footer id="page-footer" class="page-footer">
     Pick a category to unlock your personalized multi-page journey ✨
   </footer>
 
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

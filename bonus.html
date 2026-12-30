@@ -18,15 +18,15 @@
     <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
     <div class="top-actions">
       <a id="restart-btn" class="pill-btn" href="category.html">🔄 Switch Category</a>
-      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
     </div>
   </header>
 
   <main class="page-shell">
     <section class="glass-card" style="text-align:center;">
-      <div class="script-badge">Bonus Page</div>
-      <h1 class="question-title">2027 Lucky Fortune Wheel 🎡✨</h1>
-      <p class="lead-text" style="margin-bottom:14px;">
+      <div id="bonus-badge" class="script-badge">Bonus Page</div>
+      <h1 id="bonus-title" class="question-title">2027 Lucky Fortune Wheel 🎡✨</h1>
+      <p id="bonus-desc" class="lead-text" style="margin-bottom:14px;">
         Give the colorful New Year wheel a spin to claim a category-themed blessing for 2027!
       </p>
 
@@ -47,12 +47,13 @@
     </section>
   </main>
 
-  <footer class="page-footer">
+  <footer id="page-footer" class="page-footer">
     Happy New Year 2027! May your lucky spin come true 🎉
   </footer>
 
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

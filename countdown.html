@@ -18,7 +18,7 @@
     <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
     <div class="top-actions">
       <a id="restart-btn" class="pill-btn" href="category.html">🔄 Switch Category</a>
-      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
     </div>
   </header>
 
@@ -26,24 +26,24 @@
     <section class="glass-card" style="text-align:center;">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Step 9 of 10 • Midnight Countdown</span>
+          <span id="step-meta">Step 9 of 10 • Midnight Countdown</span>
           <span id="category-badge" class="category-badge"></span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:94%;"></div></div>
       </div>
 
-      <div class="script-badge">10… 9… 8…</div>
+      <div id="countdown-badge" class="script-badge">10… 9… 8…</div>
       <h1 id="q-title" class="question-title">Ready to open your 2027 Fireworks?</h1>
-      <p class="lead-text" style="margin-bottom:14px;">
+      <p id="countdown-desc" class="lead-text" style="margin-bottom:14px;">
         All your answers are locked in! Tap the glowing Spark Orb <strong>3 times</strong> to launch the midnight celebration.
       </p>
 
       <div class="spark-launchpad">
         <button id="spark-tap-btn" class="tap-circle-btn" type="button">
           <span style="font-size:2.2rem;">🎆</span>
-          <span>TAP SPARK</span>
+          <span id="spark-btn-text">TAP SPARK</span>
         </button>
-        <div id="spark-tap-label" style="font-family:'Fredoka',sans-serif;font-size:1.25rem;color:var(--accent-1);margin-top:8px;">
+        <div id="spark-tap-label" style="font-family:'Fredoka','Noto Sans Devanagari',sans-serif;font-size:1.2rem;color:var(--accent-1);margin-top:8px;">
           0 / 3 Sparks Lit
         </div>
         <div id="spark-status" style="margin-top:6px;color:var(--text-muted);font-size:0.95rem;">
@@ -57,12 +57,13 @@
     </section>
   </main>
 
-  <footer class="page-footer">
+  <footer id="page-footer" class="page-footer">
     Turn Music ON in the top-right corner for the 2027 fanfare! 🎶
   </footer>
 
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
