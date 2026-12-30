@@ -33,7 +33,7 @@
           state[key] = saved[key];
         }
       });
-    } catch (_) {}
+    } catch (_) { }
 
     if (!LANGS.includes(state.lang)) {
       state.lang = 'en';
@@ -50,7 +50,7 @@
   function saveState(state) {
     try {
       localStorage.setItem('ny2027_state', JSON.stringify(state));
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function buildUrl(page, updates = {}, baseState = null) {
@@ -880,7 +880,7 @@
     }
   }
 
-  function generateStatusCardBlob({ toName, fortune, months, code, lang }) {
+  function generateStatusCardBlob({ toName, fortune, rewardHeader, rewardHeadline, rewardSubline, code, lang }) {
     return new Promise((resolve) => {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
@@ -962,7 +962,7 @@
       ctx.font = 'bold 42px sans-serif';
       ctx.fillText(fortune, 540, 835);
 
-      // DailyBachat Reward Box
+      // Reward Box
       ctx.fillStyle = 'rgba(255, 190, 11, 0.2)';
       ctx.strokeStyle = '#00f5d4';
       ctx.lineWidth = 4;
@@ -973,15 +973,15 @@
 
       ctx.fillStyle = '#00f5d4';
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('🎁 DAILYBACHAT APP REWARD 🎁', 540, 1070);
+      ctx.fillText(rewardHeader, 540, 1070);
 
       ctx.fillStyle = '#ffbe0b';
       ctx.font = 'bold 82px sans-serif';
-      ctx.fillText(`${months} MONTHS FREE`, 540, 1185);
+      ctx.fillText(rewardHeadline, 540, 1185);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 36px sans-serif';
-      ctx.fillText('SUBSCRIPTION UNLOCKED!', 540, 1255);
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(rewardSubline, 540, 1255);
 
       ctx.fillStyle = '#e2e4f6';
       ctx.font = 'bold 34px monospace';
@@ -1024,6 +1024,60 @@
     if (window.__nyWheelDeg === undefined) window.__nyWheelDeg = 0;
     let spinning = false;
 
+    const bindStatusShareButtons = ({ statusCaption, cardParams, fileName, curUi }) => {
+      const copyStatusBtn = document.getElementById('copy-status-btn');
+      if (copyStatusBtn) {
+        copyStatusBtn.onclick = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(statusCaption).then(() => {
+              copyStatusBtn.textContent = curUi.copiedStatusBtn;
+              setTimeout(() => (copyStatusBtn.textContent = t(readState().lang).copyStatusBtn), 2200);
+            }).catch(() => prompt('Copy status text:', statusCaption));
+          } else {
+            prompt('Copy status text:', statusCaption);
+          }
+        };
+      }
+
+      const igBtn = document.getElementById('ig-status-share-btn');
+      const noteEl = document.getElementById('status-share-note');
+      if (igBtn) {
+        igBtn.onclick = async () => {
+          const blob = await generateStatusCardBlob(cardParams);
+          if (!blob) return;
+
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'Happy New Year 2027 Reward',
+                text: statusCaption
+              });
+              return;
+            } catch (_) { }
+          }
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(statusCaption).catch(() => { });
+          }
+          if (noteEl) {
+            noteEl.textContent = curUi.statusDownloadedMsg;
+            noteEl.style.display = 'block';
+          }
+        };
+      }
+    };
+
     const renderWinCard = () => {
       const win = window.__nyBonusWin;
       if (!win) return;
@@ -1033,7 +1087,7 @@
       const picked = curPrizes[win.slice % curPrizes.length];
 
       // Classic 5 slices: keep exact original result view
-      if (picked !== '__DAILYBACHAT__') {
+      if (picked !== '__DAILYBACHAT__' && picked !== '__DAILYEARN99__') {
         resultBox.innerHTML = `
           <div style="font-size:0.88rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-1);font-weight:700;">
             ${curUi.spinResultTitle}
@@ -1046,10 +1100,55 @@
         return;
       }
 
-      // Bonus DailyBachat slice: random 2-6 months subscription + DailyBachat team WhatsApp + Status share
       const baseUrl = window.location.href.split('?')[0].replace(/bonus\.html$/i, 'index.html');
       const userLabel = curState.to ? `${curState.to}` : 'New Year 2027 Winner';
 
+      // Slice 7: DailyEarn99 ₹50 Bonus Amount
+      if (picked === '__DAILYEARN99__') {
+        const statusCaption =
+          curState.lang === 'hi'
+            ? `🎆 नया साल 2027 मुबारक हो! मुझे मिला DailyEarn99 ऐप / dailyearn99.in पर ₹50 का बोनस (Code: ${win.deCode})! आप भी स्पिन करें और जीतें: ${baseUrl}`
+            : curState.lang === 'hinglish'
+              ? `🎆 Happy New Year 2027! Mujhe mila DailyEarn99 App / dailyearn99.in par ₹50 ka Bonus Amount (Code: ${win.deCode})! Tum bhi spin karo aur jeeto: ${baseUrl}`
+              : `🎆 Happy New Year 2027! I just won a ₹50 Bonus Amount on DailyEarn99 App / dailyearn99.in (Code: ${win.deCode})! Spin & try your luck here: ${baseUrl}`;
+
+        const waStatusUrl = `https://wa.me/?text=${encodeURIComponent(statusCaption)}`;
+
+        resultBox.innerHTML = `
+          <div class="db-reward-box" style="margin-top:0;">
+            <div class="db-reward-badge">${curUi.deRewardBadge}</div>
+            <div class="db-reward-title">${curUi.deRewardTitle}</div>
+            <div class="db-reward-sub">${curUi.deRewardSub(win.deCode)}</div>
+
+            <div class="status-share-actions">
+              <a class="btn-primary" href="https://dailyearn99.in" target="_blank" rel="noopener">${curUi.claimDeBtn}</a>
+              <a class="btn-secondary" href="${waStatusUrl}" target="_blank" rel="noopener">${curUi.shareWaStatusBtn}</a>
+              <button id="ig-status-share-btn" class="btn-secondary" type="button">${curUi.shareIgStatusBtn}</button>
+              <button id="copy-status-btn" class="btn-secondary" type="button">${curUi.copyStatusBtn}</button>
+            </div>
+            <div id="status-share-note" class="status-note" style="display:none;"></div>
+          </div>
+        `;
+        resultBox.classList.add('visible');
+
+        bindStatusShareButtons({
+          statusCaption,
+          fileName: 'dailyearn99-50rs-2027-status.png',
+          curUi,
+          cardParams: {
+            toName: curState.to || '',
+            fortune: '💸 DailyEarn99 Bonus Won!',
+            rewardHeader: '💸 DAILYEARN99.IN REWARD 💸',
+            rewardHeadline: '₹50 BONUS',
+            rewardSubline: 'ON DAILYEARN99 APP / WEBSITE',
+            code: win.deCode,
+            lang: curState.lang
+          }
+        });
+        return;
+      }
+
+      // Slice 6: DailyBachat Free Subscription (2-6 months random) + WhatsApp 7558726131 + Status share
       const teamClaimMsg =
         curState.lang === 'hi'
           ? `नमस्ते DailyBachat टीम! मैंने Happy New Year 2027 लकी व्हील से ${win.months} महीने का FREE DailyBachat सब्सक्रिप्शन जीता है!\nनाम: ${userLabel}\nकूपन कोड: ${win.code}\nकृपया मेरा सब्सक्रिप्शन एक्टिवेट करें।`
@@ -1085,63 +1184,20 @@
       `;
       resultBox.classList.add('visible');
 
-      const copyStatusBtn = document.getElementById('copy-status-btn');
-      if (copyStatusBtn) {
-        copyStatusBtn.onclick = () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(statusCaption).then(() => {
-              copyStatusBtn.textContent = curUi.copiedStatusBtn;
-              setTimeout(() => (copyStatusBtn.textContent = t(readState().lang).copyStatusBtn), 2200);
-            }).catch(() => prompt('Copy status text:', statusCaption));
-          } else {
-            prompt('Copy status text:', statusCaption);
-          }
-        };
-      }
-
-      const igBtn = document.getElementById('ig-status-share-btn');
-      const noteEl = document.getElementById('status-share-note');
-      if (igBtn) {
-        igBtn.onclick = async () => {
-          const blob = await generateStatusCardBlob({
-            toName: curState.to || '',
-            fortune: '🎁 DailyBachat Free Subscription!',
-            months: win.months,
-            code: win.code,
-            lang: curState.lang
-          });
-          if (!blob) return;
-
-          const file = new File([blob], `dailybachat-2027-${win.months}months.png`, { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            try {
-              await navigator.share({
-                files: [file],
-                title: 'Happy New Year 2027 — DailyBachat Reward',
-                text: statusCaption
-              });
-              return;
-            } catch (_) {}
-          }
-
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `dailybachat-2027-${win.months}months-status.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(statusCaption).catch(() => {});
-          }
-          if (noteEl) {
-            noteEl.textContent = curUi.statusDownloadedMsg;
-            noteEl.style.display = 'block';
-          }
-        };
-      }
+      bindStatusShareButtons({
+        statusCaption,
+        fileName: `dailybachat-2027-${win.months}months-status.png`,
+        curUi,
+        cardParams: {
+          toName: curState.to || '',
+          fortune: '🎁 DailyBachat Free Subscription!',
+          rewardHeader: '🎁 DAILYBACHAT APP REWARD 🎁',
+          rewardHeadline: `${win.months} MONTHS FREE`,
+          rewardSubline: 'SUBSCRIPTION UNLOCKED!',
+          code: win.code,
+          lang: curState.lang
+        }
+      });
     };
 
     if (window.__nyBonusWin) {
@@ -1165,14 +1221,17 @@
         const curState = readState();
         const curPrizes = getLocalizedWheelPrizes(cat, curState.lang);
         const normalized = ((window.__nyWheelDeg % 360) + 360) % 360;
-        const slice = Math.floor(((360 - normalized) % 360) / 60) % curPrizes.length;
+        const degPerSlice = 360 / curPrizes.length;
+        const slice = Math.floor(((360 - normalized) % 360) / degPerSlice) % curPrizes.length;
         const monthChoices = [2, 3, 4, 5, 6];
         const months = monthChoices[Math.floor(Math.random() * monthChoices.length)];
         const randTag = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const deTag = Math.random().toString(36).substring(2, 6).toUpperCase();
         window.__nyBonusWin = {
           slice,
           months,
-          code: `DB2027-${months}M-${randTag}`
+          code: `DB2027-${months}M-${randTag}`,
+          deCode: `DE99-50-${deTag}`
         };
 
         renderWinCard();
