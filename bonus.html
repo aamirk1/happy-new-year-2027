@@ -15,34 +15,41 @@
   <canvas id="fx-canvas"></canvas>
 
   <header class="top-bar">
-    <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
+    <a id="home-link" class="brand-pill" href="index.html">New Year 2027</a>
     <div class="top-actions">
-      <a id="restart-btn" class="pill-btn" href="category.html">🔄 Switch Category</a>
-      <button id="sound-toggle" class="pill-btn active" type="button">🎵 Music: ON</button>
+      <a id="restart-btn" class="pill-btn" href="category.html">Switch Category</a>
+      <button id="sound-toggle" class="pill-btn active" type="button">Music: ON</button>
     </div>
   </header>
 
   <main class="page-shell">
     <section class="glass-card" style="text-align:center;">
       <div id="bonus-badge" class="script-badge">Bonus Page</div>
-      <h1 id="bonus-title" class="question-title">2027 Lucky Fortune Wheel 🎡✨</h1>
+      <h1 id="bonus-title" class="question-title">2027 Lucky Fortune Wheel</h1>
       <p id="bonus-desc" class="lead-text" style="margin-bottom:14px;">
-        Give the colorful New Year wheel a spin to claim a category-themed blessing for 2027!
+        Spin the 2027 wheel to claim a lucky reward! Each visitor gets up to 3 spins.
       </p>
 
+      <div id="spin-quota-pill" class="spin-quota-pill">Spins Remaining: 3 of 3</div>
+      <div id="spin-limit-note" class="status-note" style="display:none;"></div>
+
       <div class="wheel-wrap">
-        <div class="wheel-pointer">🔻</div>
+        <div class="wheel-pointer">▼</div>
         <div id="wheel-disc" class="wheel-disc">
           <div class="wheel-center">2027</div>
         </div>
-        <button id="spin-wheel-btn" class="btn-primary" type="button">✨ Spin the 2027 Wheel!</button>
+        <button id="spin-wheel-btn" class="btn-primary" type="button" data-track="spin_wheel_click">Spin the 2027 Wheel!</button>
       </div>
 
       <div id="fortune-result" class="fortune-result"></div>
 
+      <div id="rewards-history-box" class="rewards-history-box" style="display:none;"></div>
+
+      <div id="send-another-card" class="send-another-card"></div>
+
       <div class="btn-row" style="justify-content:center;margin-top:24px;">
         <a id="back-to-wish-btn" class="btn-secondary" href="wish.html">← Back to My 2027 Wish</a>
-        <a id="make-new-wish-btn" class="btn-secondary" href="create.html">💌 Create Wish for Someone Else</a>
+        <a id="make-new-wish-btn" class="btn-secondary" href="create.html">Create Wish for Someone Else</a>
       </div>
     </section>
   </main>
@@ -54,6 +61,7 @@
   <script src="js/effects.js"></script>
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/tracker.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

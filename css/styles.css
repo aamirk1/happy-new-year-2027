@@ -1194,3 +1194,342 @@ body {
     padding: 18px 14px;
   }
 }
+
+/* =========================================================
+   Clean SVG Option Attachment Cards, Sender Attachment Picker,
+   Send-Another CTA & 3-Spin Quota UI
+   ========================================================= */
+
+.option-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 6px;
+  padding-right: 26px;
+}
+
+.option-icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 190, 11, 0.24), rgba(0, 245, 212, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--accent-1);
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.option-icon-badge svg,
+.attach-icon-badge svg,
+.reaction-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.option-card.selected .option-icon-badge {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #160f29;
+  border-color: transparent;
+}
+
+.option-attach-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--accent-3);
+}
+
+.reaction-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 190, 11, 0.2);
+  border: 1px solid rgba(255, 190, 11, 0.45);
+  color: var(--accent-1);
+  flex-shrink: 0;
+}
+
+/* Sender Studio: Attachment Type Selector */
+.attach-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.attach-type-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.attach-type-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-3);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.attach-type-card.selected {
+  background: linear-gradient(135deg, rgba(255, 190, 11, 0.22), rgba(0, 245, 212, 0.18));
+  border-color: var(--accent-1);
+  box-shadow: 0 8px 22px rgba(255, 190, 11, 0.18);
+}
+
+.attach-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 245, 212, 0.16);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  color: var(--accent-3);
+  flex-shrink: 0;
+}
+
+.attach-type-card.selected .attach-icon-badge {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #160f29;
+  border-color: transparent;
+}
+
+.attach-type-title {
+  font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.attach-type-desc {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Receiver View: Attractive Question Attachment Preview Card */
+.question-attachment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 190, 11, 0.14), rgba(255, 77, 141, 0.14));
+  border: 1.5px solid rgba(255, 190, 11, 0.38);
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.question-attachment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.question-attachment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+}
+
+.question-attachment-sender {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-3);
+}
+
+.question-attachment-body {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.custom-reply-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.custom-reply-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 10, 35, 0.55);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.custom-reply-input:focus {
+  border-color: var(--accent-3);
+}
+
+/* Send Another Wish Card & Inline Prompt */
+.send-another-inline {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px dashed rgba(255, 255, 255, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.send-another-inline-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.send-another-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 245, 212, 0.16);
+  border: 1px solid rgba(0, 245, 212, 0.42);
+  color: var(--accent-3);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.send-another-inline-link:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 245, 212, 0.26);
+}
+
+.send-another-card {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(255, 190, 11, 0.15));
+  border: 1.5px solid rgba(0, 245, 212, 0.38);
+  text-align: center;
+}
+
+.send-another-card h3 {
+  font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+  font-size: 1.24rem;
+  color: #fff;
+  margin: 6px 0;
+}
+
+.send-another-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* 3-Spin Limit & Rewards History */
+.spin-quota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 190, 11, 0.18);
+  border: 1px solid rgba(255, 190, 11, 0.5);
+  color: var(--accent-1);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.spin-quota-pill.exhausted {
+  background: rgba(255, 77, 141, 0.18);
+  border-color: rgba(255, 77, 141, 0.55);
+  color: #ff9ebb;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none;
+}
+
+.rewards-history-box {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: left;
+}
+
+.rewards-history-title {
+  font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+  font-size: 1.05rem;
+  color: var(--accent-1);
+  margin-bottom: 10px;
+}
+
+.reward-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(12, 10, 35, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.reward-history-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--accent-3);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .attach-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
