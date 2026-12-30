@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 4: Spark & Adventure Track — Happy New Year 2027</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="spark-path">
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="fx-canvas"></canvas>
+
+  <header class="top-bar">
+    <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
+    <div class="top-actions">
+      <a id="restart-btn" class="pill-btn" href="category.html">🔄 Switch Category</a>
+      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="glass-card">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Step 4 of 10 • ⚡ Spark Track</span>
+          <span id="category-badge" class="category-badge"></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:42%;"></div></div>
+      </div>
+
+      <div class="reaction-banner">
+        <span class="reaction-emoji">🚀</span>
+        <span>You unlocked the <strong>High-Energy Spark Page</strong> based on your previous answer!</span>
+      </div>
+
+      <h1 id="q-title" class="question-title">Loading question…</h1>
+      <p id="q-subtitle" class="lead-text"></p>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <div class="btn-row">
+        <a id="prev-step-btn" data-fallback="feeling.html" class="btn-secondary" href="feeling.html">← Back</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Spark Track • Big energy for 2027! ⚡
+  </footer>
+
+  <script src="js/effects.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

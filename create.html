@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Shareable 2027 Wish Link — Happy New Year 2027</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="create">
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="fx-canvas"></canvas>
+
+  <header class="top-bar">
+    <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
+    <div class="top-actions">
+      <a class="pill-btn" href="category.html">🎮 Play Journey</a>
+      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="glass-card">
+      <div class="script-badge">Sender Studio</div>
+      <h1 class="question-title">Create a Personalized 2027 Wish Link 💌</h1>
+      <p class="lead-text">
+        Pick who you’re sending this to, add your names and a secret note, and generate a custom link. When they open it, they’ll travel through 10+ colorful question pages tailored to them!
+      </p>
+
+      <form id="creator-form" class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="sender-name">Your Name (Sender)</label>
+          <input id="sender-name" class="form-input" type="text" placeholder="e.g., Alex" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="receiver-name">Receiver’s Name</label>
+          <input id="receiver-name" class="form-input" type="text" placeholder="e.g., Priya" required />
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label" for="wish-category">Who are you sending this wish to?</label>
+          <select id="wish-category" class="form-select">
+            <option value="friend">🥳 Friend / Best Friend</option>
+            <option value="family">🏡 Family (Parents / Siblings)</option>
+            <option value="partner">💑 Girlfriend / Boyfriend (Partner)</option>
+            <option value="crush">💘 Crush</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label" for="secret-note">Optional Secret Note (revealed at the Fireworks Finale!)</label>
+          <textarea id="secret-note" class="form-textarea" placeholder="Write a personal memory, inside joke, or sweet New Year 2027 message..."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="submit" class="btn-primary">✨ Generate Shareable Link</button>
+            <a id="prev-step-btn" data-fallback="index.html" class="btn-secondary" href="index.html">← Back Home</a>
+          </div>
+        </div>
+      </form>
+
+      <div id="link-output-box" class="link-output-box">
+        <div style="font-weight:700;color:var(--accent-1);">🎉 Your Personalized 2027 Wish Link Is Ready!</div>
+        <div id="generated-url" class="link-url"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button id="copy-link-btn" type="button" class="btn-primary">📋 Copy Shareable Link</button>
+          <a id="whatsapp-share-btn" class="btn-secondary" href="#" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
+          <a id="preview-link-btn" class="btn-secondary" href="vibe.html">👀 Preview Their Journey →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Everything encodes cleanly in the URL—no backend or database required!
+  </footer>
+
+  <script src="js/effects.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

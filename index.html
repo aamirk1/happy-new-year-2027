@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Interactive Wish Journey</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="index">
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="fx-canvas"></canvas>
+
+  <header class="top-bar">
+    <a id="home-link" class="brand-pill" href="index.html">🎆 New Year 2027</a>
+    <div class="top-actions">
+      <a id="create-nav-btn" class="pill-btn" href="create.html">💌 Send a Wish</a>
+      <button id="sound-toggle" class="pill-btn" type="button">🔇 Music: OFF</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="glass-card" style="text-align:center;">
+      <div class="script-badge">Welcome to Midnight Magic</div>
+      <h1 class="hero-title">Happy New Year 2027! 🥳✨</h1>
+      <p class="lead-text" style="max-width:650px;margin-left:auto;margin-right:auto;">
+        An interactive, colorful multi-page celebration! Choose who the wish is for—<strong>Friend</strong>, <strong>Family</strong>, <strong>Partner</strong>, or <strong>Crush</strong>—answer each page’s question, and unlock a custom fireworks finale.
+      </p>
+
+      <div id="shared-banner" class="recipient-banner" style="display:none;"></div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <a id="start-journey-btn" class="btn-primary" href="category.html">
+          🚀 Start the 2027 Wish Journey
+        </a>
+        <a id="open-creator-btn" class="btn-secondary" href="create.html">
+          🔗 Create Shareable Wish Link
+        </a>
+      </div>
+
+      <div class="summary-chips" style="margin-top:28px;">
+        <span class="chip">🥳 Friend / Bestie</span>
+        <span class="chip">🏡 Family</span>
+        <span class="chip">💑 Girlfriend / Boyfriend</span>
+        <span class="chip">💘 Crush</span>
+        <span class="chip">🎆 10+ Interactive Pages</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Tip: Click anywhere for sparkles • Toggle Music ON for festive New Year chimes 🎶
+  </footer>
+
+  <script src="js/effects.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
